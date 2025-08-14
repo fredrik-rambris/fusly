@@ -1,0 +1,17 @@
+{# @pebvariable name="domain" type="dev.rambris.fusly.model.Domain" #}
+{% block body %}
+<h2>Edit domain {{ domain.name }}</h2>
+<form method="post" action="/admin/domain/{{ domain.domainId }}">
+    <div class="mb-3">
+        <label for="name" class="form-label">Domain Name</label>
+        <input type="text" class="form-control" id="name" name="name" value="{{ domain.name }}" required>
+    </div>
+    <div class="mb-3">
+        <label for="defaultDomain" class="form-label">Default Domain</label>
+        <input type="checkbox" class="form-check-input" id="defaultDomain" name="defaultDomain" {% if domain.defaultDomain %}checked{% endif %}>
+    </div>
+    <!-- submit button -->
+    <button type="submit" class="btn btn-primary">Save</button>
+    <a href="/admin/domain" class="btn btn-secondary">Cancel</a>
+</form>
+{% endblock %}

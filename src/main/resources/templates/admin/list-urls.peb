@@ -1,0 +1,32 @@
+{% set urlLength = 50 %}
+{# @pebvariable name="urls" type="java.util.List<dev.rambris.fusly.model.UrlConfig>" #}
+{% block body %}
+<h2>URLs</h2>
+<a href="/admin/url/add" class="btn btn-primary mb-3">Add URL</a>
+<table class="table table-striped">
+    <thead>
+        <tr>
+            <th>URL</th>
+            <th>Destination</th>
+            <th>Active</th>
+            <th>Visits</th>
+            <th></th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for url in urls %}
+        <tr>
+            <td>https://{{ url.domainName() }}/<a href="/admin/url/{{ url.urlId }}">{{ url.shortId() }}</a></td>
+            <td>{% if url.destination().toString().length() > urlLength %}<span title="{{ url.destination() }}">{% endif %}{{ url.destination().toString() | abbreviate(urlLength) }}{% if url.destination().toString().length() > urlLength %}</span>{% endif %}</td>
+            <td>{% if url.active() %}Yes{% else %}No{% endif %}{% if url.activeFrom().isPresent() or url.activeTo().isPresent() %}<small> ({% if url.activeFrom.isPresent %}
+{{ url.activeFrom().get() | date("YYYY-MM-dd HH:mm") }}{% endif %} - {% if url.activeTo().isPresent %}
+{{ url.activeTo().get() | date("YYYY-MM-dd HH:mm") }}{% endif %})</small>{% endif %}</td>
+            <td>{{ url.visits() }}{% if url.maxVisits().isPresent() %} / {{ url.maxVisits().get() }}{% endif %}</td>
+            <td>
+                <a href="/admin/url/{{ url.urlId }}" class="btn btn-secondary btn-sm">Edit</a>
+            </td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+{% endblock %}

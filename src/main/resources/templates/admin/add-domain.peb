@@ -1,0 +1,16 @@
+{% block body %}
+<h2>Add domain</h2>
+<form method="post" action="/admin/domain/">
+    <div class="mb-3">
+        <label for="name" class="form-label">Domain Name</label>
+        <input type="text" class="form-control" id="name" name="name" required>
+    </div>
+    <div class="mb-3">
+        <label for="defaultDomain" class="form-label">Default Domain</label>
+        <input type="checkbox" class="form-check-input" id="defaultDomain" name="defaultDomain" value="true">
+    </div>
+    <!-- submit button -->
+    <button type="submit" class="btn btn-primary">Save</button>
+    <a href="/admin/domain" class="btn btn-secondary">Cancel</a>
+</form>
+{% endblock %}

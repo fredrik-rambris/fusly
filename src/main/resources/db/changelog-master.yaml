@@ -1,0 +1,4 @@
+databaseChangeLog:
+  - logicalFilePath: changelog-master.yaml
+  - includeAll:
+      path: db/migrations

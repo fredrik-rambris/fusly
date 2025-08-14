@@ -1,0 +1,60 @@
+{# @pebvariable name="domains" type="java.util.List<dev.rambris.fusly.model.Domain>" #}
+{# @pebvariable name="httpStatuses" type="java.util.List<org.springframework.http.HttpStatus>" #}
+
+{% block body %}
+<h2>Add url</h2>
+<form method="post" action="/admin/url/" novalidate>
+<!-- domain select -->
+    <div class="mb-3">
+        <label for="domain" class="form-label">Domain</label>
+        <select class="form-select" id="domain" name="domainId" required>
+            {% for domain in domains %}
+            <option value="{{ domain.domainId }}" {% if domain.defaultDomain() %}selected{% endif %}>{{ domain.name }}</option>
+            {% endfor %}
+        </select>
+    </div>
+
+    <div class="mb-3">
+        <label for="shortId" class="form-label">Path</label>
+        <input type="text" class="form-control" id="shortId" name="shortId" value="{{ shortid }}" required>
+    </div>
+
+    <div class="mb-3">
+        <label for="destination" class="form-label">Destination</label>
+        <input type="url" class="form-control" id="destination" name="destination" required>
+    </div>
+
+    <div class="mb-3">
+        <label for="active" class="form-label">Active</label>
+        <input type="checkbox" class="form-check-input" id="active" name="active" checked value="true">
+    </div>
+
+    <div class="mb-3">
+        <label for="activeFrom" class="form-label">Active from</label>
+        <input type="datetime-local" class="form-control" id="activeFrom" name="activeFrom"">
+    </div>
+
+    <div class="mb-3">
+        <label for="activeTo" class="form-label">Active to</label>
+        <input type="datetime-local" class="form-control" id="activeTo" name="activeTo">
+    </div>
+
+    <div class="mb-3">
+        <label for="maxVisits" class="form-label">Max visits</label>
+        <input type="number" name="maxVisits" min="1" step="1" class="form-control" id="maxVisits" name="maxVisits">
+    </div>
+
+    <div class="mb-3">
+        <label for="httpStatus" class="form-label">HTTP Status</label>
+        <select class="form-select" id="httpStatus" name="httpStatus" required>
+            {% for s in httpStatuses %}
+            <option value="{{ s.value() }}" {% if 302 == s.value() %}selected{% endif %}>{{ s.value() }} {{ s.reasonPhrase }}</option>
+            {% endfor %}
+        </select>
+    </div>
+
+
+    <button type="submit" class="btn btn-primary">Save</button>
+    <a href="/admin/url" class="btn btn-secondary">Cancel</a>
+</form>
+{% endblock %}

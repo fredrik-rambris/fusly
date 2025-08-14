@@ -1,0 +1,23 @@
+{# @pebvariable name="domains" type="java.util.List<dev.rambris.fusly.model.Domain>" #}
+{% block body %}
+<h2>Domains</h2>
+<a href="/admin/domain/add" class="btn btn-primary mb-3">Add Domain</a>
+<table class="table table-striped">
+    <thead>
+        <tr>
+            <th>Domain</th>
+            <th>Updated</th>
+            <th></th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for domain in domains %}
+        <tr>
+            <td><a href="/admin/domain/{{ domain.domainId }}">{{ domain.name }}</a>{% if domain.defaultDomain() %} (default){% endif %}</td>
+            <td>{{ domain.updatedAt | date("yyyy-MM-dd") }}</td>
+            <td><a href="/admin/domain/{{ domain.domainId }}" class="btn btn-secondary btn-sm">Edit</a></td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+{% endblock %}
